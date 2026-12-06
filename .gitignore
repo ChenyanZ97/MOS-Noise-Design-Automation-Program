@@ -1,0 +1,21 @@
+# Interpreter and GUI preferences
+__pycache__/
+*.pyc
+.venv/
+.gui_state/
+Input_Data/ui_state/
+
+# Reproducible code and inputs are tracked; runtime data is not.
+SLiCAP/*
+!SLiCAP/.gitkeep
+Input_Data/sch/*.cache/
+*.saving
+
+# Per-machine development files
+/settings.ini
+.vscode/
+*.log
+
+# Private tooling stays local, outside public source.
+/packaging/
+/GUI/launcher/

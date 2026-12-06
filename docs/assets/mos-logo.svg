@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 180" role="img" aria-labelledby="title desc">
+<title id="title">MOS-NDAP three-terminal MOS transistor</title>
+<desc id="desc">Editable enhancement MOS symbol: gate G at left, drain D above, source S below. Three external terminals.</desc>
+<rect width="180" height="180" rx="30" fill="#102d38"/>
+<g fill="none" stroke="#7de0c3" stroke-width="5" stroke-linecap="square">
+<path id="gate" d="M28 90H70M70 58V122"/><path id="channel" d="M88 58V74M88 82V98M88 106V122"/>
+<path id="drain" d="M88 60H121V27"/><path id="source" d="M88 120H121V153"/></g>
+<g fill="#f7fcfa" font-family="sans-serif" font-size="19" font-weight="600"><text x="22" y="78">G</text><text x="133" y="39">D</text><text x="133" y="151">S</text></g></svg>

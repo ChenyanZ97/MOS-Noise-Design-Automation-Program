@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Offline MOS-NDAP guide: manual C-TIA design, Hearing Loop quick run, and BSIM-to-EKV fitting.">
+  <title>MOS-NDAP | Local help</title>
+  <link rel="icon" href="assets/mos-logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/help.css">
+</head>
+<body>
+<a class="skip" href="#guide">Skip to guide</a>
+<header class="hero" id="top">
+  <div class="wrap hero-inner">
+    <img class="mark" src="assets/mos-logo.svg" width="100" height="100" alt="MOS transistor with gate G, drain D and source S">
+    <div>
+      <p class="label">Local workbench guide</p>
+      <h1>MOS-NDAP</h1>
+      <p class="intro">Size a MOS input stage for noise, then verify the same design point with SLiCAP / EKV and ngspice / BSIM.</p>
+    </div>
+    <dl class="hero-spec">
+      <div><dt>Process</dt><dd>log018 · nch / TT</dd></div>
+      <div><dt>Verification</dt><dd>SLiCAP + ngspice</dd></div>
+    </dl>
+  </div>
+</header>
+<div class="wrap layout">
+  <nav class="contents" aria-label="Guide contents">
+    <p class="label">On this page</p>
+    <a href="#quick-start">Quick start</a>
+    <a href="#install">Set up from source</a>
+    <a href="#fitting">BSIM-to-EKV fitting</a>
+    <a href="#ctia">C-TIA · manual design</a>
+    <a href="#verify">C-TIA · verify and plot</a>
+    <a href="#hearing-loop">Hearing Loop · quick run</a>
+  </nav>
+
+  <main id="guide" tabindex="-1">
+    <section id="quick-start">
+      <p class="label">Quick start</p>
+      <h2>Choose a workflow</h2>
+      <p>Starting from source? <a href="#install">Set up the workbench</a> and load either saved case directly. Both include the pre-fitted log018 nch / TT model. <a href="#fitting">Fitting is optional</a> to reproduce it.</p>
+      <div class="paths">
+        <a class="path" href="#fitting"><span class="label">01 / Model preparation</span><strong>BSIM-to-EKV fitting</strong><span>Optionally reproduce the included log018 nch / TT model.</span></a>
+        <a class="path" href="#ctia"><span class="label">02 / Manual design</span><strong>C-TIA</strong><span>Run six stages at fixed length and compare a separate LUT grid.</span></a>
+        <a class="path" href="#hearing-loop"><span class="label">03 / Saved settings</span><strong>Hearing Loop</strong><span>Run the saved length scan, then verify and plot manually.</span></a>
+      </div>
+    </section>
+
+    <section id="install">
+      <p class="label">Source setup</p>
+      <h2>Set up and launch</h2>
+      <p>Install Python 3.14 and ngspice 45.2. Run these commands from the source folder, replacing the quoted <code>&lt;path to …&gt;</code> placeholder with the absolute path to your simulator executable.</p>
+      <h3>Windows PowerShell</h3>
+      <pre><code>.\Env\setup_dev.ps1 -Ngspice '&lt;path to ngspice_con.exe&gt;'
+.\Env\setup_dev.ps1 -Run</code></pre>
+      <h3>Linux shell</h3>
+      <pre><code>bash Env/setup_dev.sh --ngspice '&lt;path to ngspice&gt;'
+bash Env/setup_dev.sh --run</code></pre>
+      <p>Setup creates <code>.venv</code>, installs the pinned dependencies, checks ngspice, and saves its path as <code>[simulator] ngspice</code> in <code>settings.ini</code>. Use <strong>Open HTML help</strong> in the workbench to return to this page.</p>
+    </section>
+
+    <section id="fitting">
+      <p class="label">01 / Model preparation</p>
+      <h2>Reproduce the included fit (optional)</h2>
+      <p>The source includes the raw log018 deck and the pre-fitted <code>nch</code> / <code>TT</code> model used by both design examples. Load either saved case directly; follow these steps only if you want to reproduce the fit. The included model's usable bounds are W = 0.22–101 µm, L = 0.18–21 µm, and VGS = 0.2–0.6 V.</p>
+      <ol class="stages">
+        <li id="fitting-parse">
+          <h3>Open the converter and parse log018</h3>
+          <p>From an initialized application, open <strong>Edit CMOS process data</strong> → <strong>Add / Edit model library data</strong>. Or run <code>python -m GUI.BSIM_to_EKV_GUI</code> from the source folder using the virtual environment's Python.</p>
+          <p>Choose <strong>Browse</strong>, select <code>lib/BSIM/log018.l</code>, then choose <strong>Read BSIM lib</strong>. Once discovery completes, choose <strong>Parse BSIM lib</strong> and check that <code>nch</code> / <code>TT</code> is available.</p>
+          <figure class="frame">
+            <a href="assets/log018-parser.png"><img src="assets/log018-parser.png" width="1470" height="332" alt="Native BSIM-to-EKV converter showing successful log018 parsing"></a>
+            <figcaption>The converter after parsing log018.</figcaption>
+          </figure>
+        </li>
+        <li id="fitting-settings">
+          <h3>Review Settings</h3>
+          <p>Expand <strong>Settings</strong> and leave optional fields blank to use the active <a href="../BSIM_to_EKV/config/EKV_BSIM.ini">converter configuration</a>. Check the displayed values if you have changed that file.</p>
+          <dl class="settings">
+            <div><dt>Fitting control</dt><dd><strong>Generation</strong>: 3 for each of the three stages; <strong>Grid number</strong>: 6. Keep these for the shipped optimizer effort and geometry sampling density.</dd></div>
+            <div><dt>NGspice simulation</dt><dd><strong>Vgs range</strong>: 0.2–0.6 V; <strong>Vdd</strong>: 1.8 V; <strong>Vss</strong>: 0 V; <strong>Vds</strong>: 0.9 V. The configuration sets <code>vbs = 0</code> V. The gate window and drain/body bias match the settings used in the design examples.</dd></div>
+            <div><dt>Sample counts</dt><dd>Keep 50 Vgs samples and 4 noise simulations per device for the shipped operating-point and noise sampling.</dd></div>
+          </dl>
+          <p>Review the parser-derived geometry bounds in <strong>Fitting Preview</strong>.</p>
+        </li>
+        <li id="fitting-confirm">
+          <h3>Fit only nch / TT</h3>
+          <p>Under <strong>Transistors for fitting</strong>, check <strong>TT</strong> in the <strong>nch</strong> row and leave every other box clear. Choose <strong>Start fitting</strong>. In <strong>Fitting Preview</strong>, check that there is one row and review <strong>Wmin</strong>, <strong>Wmax</strong>, <strong>Lmin</strong>, and <strong>Lmax</strong>. The reference auto ranges are W = 0.22–101 µm and L = 0.18–21 µm. Keep <strong>Auto</strong> when the bounds match; if they differ or are missing, check the selected deck and parser output. Choose <strong>Confirm fitting</strong> to start the simulator and optimizer.</p>
+        </li>
+        <li id="fitting-results">
+          <h3>Inspect and reuse the fit</h3>
+          <p>Expand <strong>Fitting results</strong> and look for a successful <code>nch</code> / <code>TT</code> row. Right-click it: <strong>View fitting data</strong> opens the parameter report, <strong>View output lib</strong> opens the stored EKV library, and <strong>View fitting graph</strong> opens the comparison plot when available. <strong>View ini file</strong> shows the interface metadata; use <strong>View failure info</strong> for a failed fit.</p>
+          <p>The workbench uses <code>lib/EKV/EKV_log018_nch_TT.lib</code> and the metadata in <code>lib/log018.ini</code>. Back in <strong>Edit CMOS process data</strong>, browse to the original BSIM file <code>lib/BSIM/log018.l</code> to reload the metadata. Select <code>nch</code> / <code>TT</code> and choose <strong>RUN</strong> for process assessment.</p>
+        </li>
+      </ol>
+      <h3>Model identification</h3>
+      <p>The <a href="../lib/BSIM/log018.l"><code>lib/BSIM/log018.l</code></a> header identifies a 180 nm CMOS deck using BSIM3 v3.2. See the <a href="https://groups.csail.mit.edu/cag/cagvlsi/toolflow.html">MIT CSAIL testchip tool-flow tutorial (optional external reference)</a>.</p>
+    </section>
+
+    <section id="ctia">
+      <p class="label">02 / Manual design</p>
+      <h2>C-TIA: fixed-length design</h2>
+      <p>This example uses the included pre-fitted model. Load the case directly; <a href="#fitting">fitting log018 nch / TT</a> is optional if you want to reproduce the library. Run the capacitive-source transimpedance amplifier (C-TIA) one step at a time, then compare a separate look-up table (LUT) grid.</p>
+      <ol class="stages">
+        <li id="ctia-load">
+          <h3>Load the saved case</h3>
+          <p>Choose <strong>Load input data</strong> and open <a href="../Input_Data/ini/CTIA_log018.ini"><code>CTIA_log018.ini</code></a>. Wait for the schematic to appear. Keep <a href="../Input_Data/sch/Trimp.slicap_sch"><code>Trimp.slicap_sch</code></a>, its <a href="../Input_Data/sch/Trimp.slicap_sch.ini">style</a>, and its <a href="../Input_Data/sch/Trimp.slicap_sch.symbols">symbols</a> together. Loading fills the inputs, but does not calculate results.</p>
+        </li>
+        <li id="ctia-application">
+          <h3>Check and run the application</h3>
+          <p>Open <strong>Edit application data</strong>. In <strong>Schematic configurations</strong>, check source <code>I1</code>, detector <code>V(out)</code>, and target nullor <code>N1</code>. If you change the configuration, use <strong>Save and check</strong> and resolve any errors.</p>
+          <p>Keep the band at 100 kHz–100 MHz (50 points/decade, 300 K), with correlated double sampling (CDS) at 100 ns followed by a 10 MHz second-order Butterworth low-pass. Check the 500 µV weighted RMS target, noise-power allocation <code>r = 0.8</code>, one input device, 1 mA current limit, and no area cap. Choose <strong>RUN</strong> and check the application status.</p>
+        </li>
+        <li id="ctia-process">
+          <h3>Assess the CMOS process</h3>
+          <p>Open <strong>Edit CMOS process data</strong>. Check <code>lib/BSIM/log018.l</code>, <code>nch</code> / <code>TT</code>, channel <strong>N</strong>, and library type <strong>lib</strong>. The saved process bounds are 0.22 µm minimum width, 101 µm maximum finger width, 0.18–21 µm length, and 0.2–0.6 V for <code>|VGS|</code>. Choose <strong>RUN</strong> and check the process status and noise assessment in <strong>Design results</strong>.</p>
+        </li>
+        <li id="ctia-algorithmic">
+          <h3>Run fixed-length algorithmic design</h3>
+          <p>Open <strong>Algorithmic automation set-up</strong>. Leave <strong>Enable L scan</strong> unchecked and set <strong>Fixed L</strong> to <code>1e-6</code> m (1 µm). Choose <strong>RUN</strong>, then confirm the fixed length in <strong>Run summary</strong> and choose <strong>RUN</strong> again. Find the algorithmic <strong>Lowest IAP</strong> (current–area product) candidate in <strong>Design results</strong>; this is the reference candidate below.</p>
+        </li>
+        <li id="ctia-lut">
+          <h3>Explore the LUT design space</h3>
+          <p>Open <strong>LUT design space</strong>. Check <strong>Enable current limit I_spec</strong> and <strong>Enable specified VGS bounds</strong> to inherit the 1 mA per-device ceiling and 0.2–0.6 V window. Leave <strong>Enable area limit A_spec</strong>, <strong>Enable default VGS bounds</strong>, and <strong>Use L range from algorithmic automation</strong> unchecked. The LUT scans length independently of the 1 µm algorithmic run.</p>
+          <p>Confirm the saved ranges: W = <code>2e-6</code> to <code>1e-3</code> m, L = <code>1e-6</code> to <code>1e-5</code> m, and Ids = <code>1e-6</code> to <code>1e-3</code> A. At 50 points/decade on each axis, the dialog should show 1,047,336 points before filtering. Choose <strong>RUN</strong>.</p>
+          <p>Inspect the LUT result table and use <strong>RMS &lt;</strong> / <strong>RMS &gt;</strong> to reach the weighted RMS band from 3.60e-4 to 3.90e-4 V. To verify a populated map cell separately, click it and choose <strong>Select and verify this data point</strong>. Compare its width, length, current, and RMS with the algorithmic candidate.</p>
+        </li>
+        <li id="verify">
+          <h3>Verify and plot</h3>
+          <p>Open <strong>Select and verify design</strong> and choose <strong>Lowest IAP [Algorithmic]</strong>, not the LUT result. Check the filled W, L and Ids, keep VDS = 0.9 V, VSB = 0 V and <strong>Automatically adapt M</strong> enabled, then choose <strong>RUN</strong>. Check the verification status and compare the two weighted RMS values.</p>
+          <p>Open <strong>Plot spectra</strong>, select that verification under <strong>Verified data</strong>, check <strong>SLiCAP weighted spectrum</strong> and <strong>NGspice weighted spectrum</strong>, and choose <strong>RUN</strong> to overlay the weighted output amplitude spectra.</p>
+        </li>
+      </ol>
+      <h3>Reference run: Lowest IAP</h3>
+      <p>These values and spectra are from an earlier fit.</p>
+      <table class="results">
+        <thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Selected length L</th><td>1.000000000 µm</td></tr>
+          <tr><th scope="row">Total width per device</th><td>18.691236 µm</td></tr>
+          <tr><th scope="row">Verification width per finger</th><td>18.691236 µm</td></tr>
+          <tr><th scope="row">Verification fingers per device</th><td>1</td></tr>
+          <tr><th scope="row">Current per device</th><td>6.785781 µA</td></tr>
+          <tr><th scope="row">VGS, EKV / BSIM</th><td>0.438329 / 0.442468 V</td></tr>
+          <tr><th scope="row">Allocated weighted RMS ceiling</th><td>447.214 µV</td></tr>
+          <tr><th scope="row">SLiCAP / EKV weighted RMS</th><td><strong>447.214 µV</strong></td></tr>
+          <tr><th scope="row">ngspice / BSIM weighted RMS</th><td><strong>342.500 µV</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="callout">Both models met the checked limits. EKV reached the allocated ceiling to numerical precision; the ngspice / BSIM RMS was 23.41% lower.</p>
+      <figure class="frame">
+        <a href="assets/ctia-weighted.png"><img src="assets/ctia-weighted.png" width="1360" height="816" alt="C-TIA weighted output amplitude spectra from SLiCAP and ngspice"></a>
+        <figcaption>Recorded spectra at the selected 1 µm design. The archived legend says “BSIM4”; the ngspice trace uses the log018 BSIM3 deck.</figcaption>
+      </figure>
+    </section>
+
+    <section id="hearing-loop">
+      <p class="label">03 / Saved settings</p>
+      <h2>Hearing Loop: quick run from saved settings</h2>
+      <p>This example uses the included pre-fitted model. Load the case directly; <a href="#fitting">fitting log018 nch / TT</a> is optional if you want to reproduce the library. Use the saved differential input-stage case to run a logarithmic length scan.</p>
+      <ol class="stages">
+        <li id="hearing-loop-load">
+          <h3>Load the saved case</h3>
+          <p>Choose <strong>Load input data</strong> and open <a href="../Input_Data/ini/hearing_loop_log018.ini"><code>hearing_loop_log018.ini</code></a>. Keep <a href="../Input_Data/sch/HearingLoop.slicap_sch"><code>HearingLoop.slicap_sch</code></a>, its <a href="../Input_Data/sch/HearingLoop.slicap_sch.ini">style</a>, and its <a href="../Input_Data/sch/HearingLoop.slicap_sch.symbols">symbols</a> together. The schematic should load with source <code>V1</code>, detector <code>V(out)</code>, and nullor <code>N1</code>.</p>
+        </li>
+        <li id="hearing-loop-run">
+          <h3>Execute the saved design</h3>
+          <p>Choose <strong>Execute design</strong>. In <strong>Run summary</strong>, review the application (20 Hz–20 kHz, DIN A weighting, 20 µV weighted RMS target, <code>r = 0.7</code>), two input devices (3 µA total, 1.5 µA per device, no area cap), the log018 <code>nch</code> / <code>TT</code> process, and the saved five-point logarithmic scan from 0.8 to 21 µm. Choose <strong>RUN</strong>.</p>
+          <p><strong>Execute design</strong> runs application analysis, process assessment, and algorithmic design. Check <strong>Design results</strong> for scan candidates, then verify and plot manually.</p>
+        </li>
+        <li id="hearing-loop-verify">
+          <h3>Verify and plot manually</h3>
+          <p>Open <strong>Select and verify design</strong>, choose <strong>Lowest IAP [Algorithmic]</strong>, keep VDS = 0.9 V, VSB = 0 V, and <strong>Automatically adapt M</strong> enabled, then choose <strong>RUN</strong>. Check the verification status, geometry, fingers, and RMS for both models.</p>
+          <p>Open <strong>Plot spectra</strong>, select that verification under <strong>Verified data</strong>, enable <strong>SLiCAP weighted spectrum</strong> and <strong>NGspice weighted spectrum</strong>, then choose <strong>RUN</strong> to overlay the two DIN A-weighted output spectra.</p>
+        </li>
+      </ol>
+      <h3>Reference run: Lowest IAP</h3>
+      <p>These values and spectra are from an earlier fit.</p>
+      <table class="results">
+        <thead><tr><th scope="col">Result</th><th scope="col">Value</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Selected length L</th><td>4.098780306 µm</td></tr>
+          <tr><th scope="row">Total width per device</th><td>1461.808268 µm</td></tr>
+          <tr><th scope="row">Verification width per finger</th><td>97.453885 µm</td></tr>
+          <tr><th scope="row">Verification fingers per device</th><td>15</td></tr>
+          <tr><th scope="row">Current per device</th><td>1.500000 µA</td></tr>
+          <tr><th scope="row">VGS, EKV / BSIM</th><td>0.247220 / 0.230348 V</td></tr>
+          <tr><th scope="row">Allocated weighted RMS ceiling</th><td>16.9604 µV</td></tr>
+          <tr><th scope="row">SLiCAP / EKV weighted RMS</th><td><strong>16.9604 µV</strong></td></tr>
+          <tr><th scope="row">ngspice / BSIM weighted RMS</th><td><strong>16.6996 µV</strong></td></tr>
+        </tbody>
+      </table>
+      <p class="callout">Both models met the checked limits. EKV reached the allocated ceiling and per-device current cap to numerical precision; the ngspice / BSIM RMS was 1.54% lower. Each RMS value includes both input devices.</p>
+      <figure class="frame">
+        <a href="assets/hearing-loop-weighted.png"><img src="assets/hearing-loop-weighted.png" width="1360" height="816" alt="Hearing Loop DIN A-weighted output amplitude spectra from SLiCAP and ngspice"></a>
+        <figcaption>Recorded spectra for the selected differential design. The archived legend says “BSIM4”; the ngspice trace uses the log018 BSIM3 deck.</figcaption>
+      </figure>
+    </section>
+
+  </main>
+</div>
+<footer class="wrap footer"><span>MOS Noise-Design Automation Program</span><a href="#top">Back to top ↑</a></footer>
+</body>
+</html>

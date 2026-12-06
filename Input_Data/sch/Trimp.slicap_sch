@@ -1,0 +1,1080 @@
+{
+  "components": [
+    {
+      "symbol_name": "I",
+      "instance_id": "I1",
+      "x": -45.0,
+      "y": 30.0,
+      "rotation": 180.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {
+        "value": "0",
+        "dc": "",
+        "dcvar": "",
+        "noise": "0"
+      },
+      "model": "I",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          true,
+          false
+        ],
+        "model": [
+          false,
+          false
+        ],
+        "value": [
+          false,
+          false
+        ],
+        "dc": [
+          false,
+          false
+        ],
+        "dcvar": [
+          false,
+          false
+        ],
+        "noise": [
+          false,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          -38.09889309393181,
+          25.63274100441314
+        ],
+        "value": [
+          -37.86469256084598,
+          27.687968519961547
+        ],
+        "dc": [
+          -33.5,
+          7.0
+        ],
+        "dcvar": [
+          -33.5,
+          -5.0
+        ],
+        "noise": [
+          -70.24456460557579,
+          37.77080172342238
+        ],
+        "model": [
+          -33.5,
+          -29.0
+        ]
+      }
+    },
+    {
+      "symbol_name": "0",
+      "instance_id": "GND",
+      "x": -45.0,
+      "y": 60.0,
+      "rotation": 0.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {
+        "name": "0"
+      },
+      "model": "",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          false,
+          false
+        ],
+        "name": [
+          true,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          10.716396096354721,
+          31.880357059901883
+        ],
+        "name": [
+          3.53233075456032,
+          11.220078754100228
+        ]
+      }
+    },
+    {
+      "symbol_name": "N",
+      "instance_id": "N1",
+      "x": 35.0,
+      "y": 30.0,
+      "rotation": 0.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {},
+      "model": "N",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          true,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          3.2402567126656123,
+          27.48858905626111
+        ],
+        "model": [
+          3.1000000000000014,
+          25.3
+        ]
+      }
+    },
+    {
+      "symbol_name": "R",
+      "instance_id": "R_B",
+      "x": 35.0,
+      "y": -45.0,
+      "rotation": 90.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {
+        "value": "R_B",
+        "dcvar": "",
+        "dcvarlot": "",
+        "noisetemp": "0",
+        "noiseflow": "0"
+      },
+      "model": "R",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          true,
+          false
+        ],
+        "model": [
+          false,
+          false
+        ],
+        "value": [
+          false,
+          false
+        ],
+        "dcvar": [
+          false,
+          false
+        ],
+        "dcvarlot": [
+          false,
+          false
+        ],
+        "noisetemp": [
+          false,
+          false
+        ],
+        "noiseflow": [
+          false,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          -28.194656697506083,
+          -1.6824473592556188
+        ],
+        "value": [
+          -41.52266905233687,
+          -12.511211705300283
+        ],
+        "dcvar": [
+          -35.0,
+          17.0
+        ],
+        "dcvarlot": [
+          -47.0,
+          17.0
+        ],
+        "noisetemp": [
+          -14.199617439242544,
+          -24.958497583967585
+        ],
+        "noiseflow": [
+          -41.940555717053805,
+          -4.434799920744339
+        ],
+        "model": [
+          -83.0,
+          17.0
+        ]
+      }
+    },
+    {
+      "symbol_name": "C",
+      "instance_id": "C_f",
+      "x": 35.0,
+      "y": -15.0,
+      "rotation": 90.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {
+        "value": "C_f",
+        "vinit": ""
+      },
+      "model": "C",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          true,
+          false
+        ],
+        "model": [
+          false,
+          false
+        ],
+        "value": [
+          false,
+          false
+        ],
+        "vinit": [
+          false,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          -25.994582576348684,
+          -0.7511256578147538
+        ],
+        "value": [
+          -36.24300345560189,
+          34.57745137420242
+        ],
+        "vinit": [
+          -35.0,
+          22.0
+        ],
+        "model": [
+          -47.0,
+          22.0
+        ]
+      }
+    },
+    {
+      "symbol_name": "C",
+      "instance_id": "C_s",
+      "x": -20.0,
+      "y": 30.0,
+      "rotation": 0.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {
+        "value": "C_s",
+        "vinit": ""
+      },
+      "model": "C",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          true,
+          false
+        ],
+        "model": [
+          false,
+          false
+        ],
+        "value": [
+          false,
+          false
+        ],
+        "vinit": [
+          false,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          3.0912331060292217,
+          26.13736350895877
+        ],
+        "value": [
+          6.049707655379635,
+          32.575186820416846
+        ],
+        "vinit": [
+          5.0,
+          35.0
+        ],
+        "model": [
+          5.0,
+          47.0
+        ]
+      }
+    },
+    {
+      "symbol_name": "port",
+      "instance_id": "P1",
+      "x": 80.0,
+      "y": 5.0,
+      "rotation": 270.0,
+      "h_flip": false,
+      "v_flip": false,
+      "params": {
+        "name": "out"
+      },
+      "model": "",
+      "refs": [],
+      "prop_display": {
+        "refdes": [
+          false,
+          false
+        ],
+        "name": [
+          true,
+          false
+        ]
+      },
+      "prop_offsets": {
+        "refdes": [
+          -31.0,
+          -6.0
+        ],
+        "name": [
+          -16.615828095288506,
+          8.30503142826892
+        ]
+      }
+    }
+  ],
+  "wires": [
+    {
+      "points": [
+        [
+          -45.0,
+          55.0
+        ],
+        [
+          -45.0,
+          60.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          -20.0,
+          55.0
+        ],
+        [
+          -45.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          25.0,
+          55.0
+        ],
+        [
+          -20.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          25.0,
+          50.0
+        ],
+        [
+          25.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          -20.0,
+          50.0
+        ],
+        [
+          -20.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          -45.0,
+          50.0
+        ],
+        [
+          -45.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          45.0,
+          50.0
+        ],
+        [
+          45.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          45.0,
+          55.0
+        ],
+        [
+          25.0,
+          55.0
+        ]
+      ],
+      "net_name": "0",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          25.0,
+          10.0
+        ],
+        [
+          25.0,
+          5.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          -45.0,
+          5.0
+        ],
+        [
+          -45.0,
+          10.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          -20.0,
+          10.0
+        ],
+        [
+          -20.0,
+          5.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          -20.0,
+          5.0
+        ],
+        [
+          -45.0,
+          5.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          25.0,
+          5.0
+        ],
+        [
+          0.0,
+          5.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          0.0,
+          5.0
+        ],
+        [
+          -20.0,
+          5.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          15.0,
+          -15.0
+        ],
+        [
+          0.0,
+          -15.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          0.0,
+          -15.0
+        ],
+        [
+          0.0,
+          5.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          15.0,
+          -45.0
+        ],
+        [
+          0.0,
+          -45.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          0.0,
+          -45.0
+        ],
+        [
+          0.0,
+          -15.0
+        ]
+      ],
+      "net_name": null,
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": false,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          70.0,
+          5.0
+        ],
+        [
+          45.0,
+          5.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          45.0,
+          5.0
+        ],
+        [
+          45.0,
+          10.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          80.0,
+          5.0
+        ],
+        [
+          70.0,
+          5.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          70.0,
+          -15.0
+        ],
+        [
+          70.0,
+          5.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          70.0,
+          -15.0
+        ],
+        [
+          70.0,
+          -45.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          55.0,
+          -45.0
+        ],
+        [
+          70.0,
+          -45.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    },
+    {
+      "points": [
+        [
+          55.0,
+          -15.0
+        ],
+        [
+          70.0,
+          -15.0
+        ]
+      ],
+      "net_name": "out",
+      "display_name": false,
+      "label_offset": [
+        0.0,
+        -3.0
+      ],
+      "net_locked": true,
+      "user_net_name": null,
+      "show_dc_voltage": false,
+      "dc_label_offset": [
+        0.0,
+        6.0
+      ]
+    }
+  ],
+  "junctions": [
+    {
+      "x": 70.0,
+      "y": 5.0
+    },
+    {
+      "x": 0.0,
+      "y": 5.0
+    },
+    {
+      "x": -20.0,
+      "y": 55.0
+    },
+    {
+      "x": -45.0,
+      "y": 55.0
+    },
+    {
+      "x": 25.0,
+      "y": 55.0
+    },
+    {
+      "x": -20.0,
+      "y": 5.0
+    },
+    {
+      "x": 0.0,
+      "y": -15.0
+    },
+    {
+      "x": 70.0,
+      "y": -15.0
+    }
+  ],
+  "free_texts": [],
+  "hyperlinks": [],
+  "libs": [],
+  "images": [],
+  "border": null,
+  "latex_fragments": [],
+  "parameters": [
+    {
+      "x": -75.0,
+      "y": -65.0,
+      "params": [
+        [
+          "C_s",
+          "0.5p"
+        ],
+        [
+          "C_f",
+          "0.1p"
+        ],
+        [
+          "R_B",
+          "1e9"
+        ]
+      ],
+      "preamble_path": "",
+      "display_width": 63,
+      "display_height": 37,
+      "show": true,
+      "latex_scale": 125.0
+    }
+  ],
+  "analysis_items": [
+    {
+      "x": -75.0,
+      "y": -20.0,
+      "source": [
+        "I1"
+      ],
+      "detector": [
+        [
+          "V",
+          "out"
+        ]
+      ],
+      "lgref": [],
+      "show": true,
+      "latex_scale": 125.0
+    }
+  ],
+  "shapes": [],
+  "pins": [],
+  "symbol_texts": [],
+  "opaques": [],
+  "origin": null,
+  "label_offsets": "corner",
+  "model_defs": [],
+  "properties": {
+    "title": "",
+    "author": "",
+    "project": "",
+    "created": "2026-06-24",
+    "last_modified": "2026-12-05",
+    "page_size": "Drawing size (no border)",
+    "page_width_mm": 0.0,
+    "page_height_mm": 0.0,
+    "is_subcircuit": false,
+    "subcircuit_ports": [],
+    "subcircuit_params": [],
+    "control_section": ""
+  }
+}

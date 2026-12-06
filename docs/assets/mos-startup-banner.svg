@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" role="img" aria-labelledby="title description">
+  <title id="title">MOS-NDAP</title>
+  <desc id="description">MOS Noise-Design Automation Program banner with a three-terminal MOS transistor. Gate G is on the left, drain D above, source S below.</desc>
+  <defs>
+    <linearGradient id="background" x2="1" y2="1">
+      <stop stop-color="#081f2a"/><stop offset="1" stop-color="#16493f"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#7de0c3" opacity=".14"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="320" rx="18" fill="url(#background)"/>
+  <rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+  <path d="M88 264H1112" stroke="#7de0c3" stroke-opacity=".46"/>
+  <g transform="translate(82 48)">
+    <rect width="180" height="180" rx="30" fill="#102d38" stroke="#599b88"/>
+    <g fill="none" stroke="#7de0c3" stroke-width="5" stroke-linecap="square">
+      <path d="M28 90H70M70 58V122M88 58V74M88 82V98M88 106V122M88 60H121V27M88 120H121V153"/>
+    </g>
+    <g fill="#f7fcfa" font-family="sans-serif" font-size="19" font-weight="600">
+      <text x="22" y="78">G</text><text x="133" y="39">D</text><text x="133" y="151">S</text>
+    </g>
+  </g>
+  <g fill="#f3fcfa">
+    <text x="316" y="78" fill="#7de0c3" font-family="monospace" font-size="20" letter-spacing="3">ANALOG DESIGN / DESKTOP WORKBENCH</text>
+    <text x="311" y="172" font-family="Georgia, serif" font-size="91" letter-spacing="-2">MOS-NDAP</text>
+    <text x="316" y="221" fill="#d0ebe1" font-family="Trebuchet MS, sans-serif" font-size="28">MOS Noise-Design Automation Program</text>
+    <text x="88" y="293" fill="#7de0c3" font-family="monospace" font-size="15" letter-spacing="2">CIRCUIT · PROCESS · SIZING · VERIFICATION</text>
+  </g>
+</svg>
