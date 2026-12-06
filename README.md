@@ -1,5 +1,5 @@
 > [!NOTE]
-> The source workflow is available in this checkout. The signed-release workflow below describes the launcher when it is supplied separately; this checkout does not provide an installer or a live update channel.
+> To run MOS-NDAP without setting up a source checkout, use the [v1.0.0 portable archives](#from-a-portable-release).
 
 ![MOS-NDAP: MOS Noise-Design Automation Program, with a three-terminal gate, drain and source MOS symbol](docs/assets/mos-startup-banner.svg)
 
@@ -44,16 +44,16 @@ See [Third-party notices](docs/THIRD_PARTY_NOTICES.md) for the Log018 model and 
 
 Keep your writable project data outside the checkout. To run with a separate workspace, set `MOSNDAP_WORKSPACE` to its absolute path before running the matching setup command with `-Run` or `--run`. To update a clean source checkout, run `git pull --ff-only`. If dependencies change, rerun the platform setup command above before launching.
 
-### From a signed release
+### From a portable release
 
-If a signed release is supplied, extract the complete archive to a local folder before running it:
+Choose the v1.0.0 archive for your platform and extract it in full before launching:
 
-- **Windows:** Extract the ZIP, then open `MOS-NDAP.exe`.
-- **Linux:** Extract the `.tar.gz` (for example, `tar -xf <archive>.tar.gz`), then run `./MOS-NDAP` from the extracted folder.
+- **Windows x64:** Download the [ZIP archive](https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.0/MOS-NDAP-v1.0.0-windows-x64.zip), choose **Extract All**, then open `MOS-NDAP.exe` in the extracted folder.
+- **Linux x64:** Download the [`.tar.gz` archive](https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.0/MOS-NDAP-v1.0.0-linux-x64.tar.gz), extract it with `tar -xzf MOS-NDAP-v1.0.0-linux-x64.tar.gz`, then run `./MOS-NDAP` from the extracted folder.
 
-Choose **Update** to approve the first installation. The launcher checks a signed version manifest before accepting code. For a compatible code update, **Update** retrieves and verifies the new version, reuses the installed Python and ngspice, and checks startup. **Skip** opens the installed version without retrieving update code. The installed version can also open offline.
+The portable archives bundle Python and ngspice; no separate source setup is needed. GitHub's **Source code** downloads are source snapshots, not runnable portable archives.
 
-If a candidate cannot start, the launcher keeps or restores the previous working version. A runtime change is reported as requiring a **full update**, not applied as a code-only update. Follow the new full release's installation instructions in that case. Installed code and your writable workspace are separate; updating does not merge into a source checkout or overwrite your project files.
+**Manual updates:** v1.0.0 does not auto-update. Download the next release's archive for your platform, extract it into a new folder, and launch the new copy using your existing external workspace. If you set `MOSNDAP_WORKSPACE`, keep it set to the same absolute path when launching the new copy.
 
 ### Open help and examples
 
