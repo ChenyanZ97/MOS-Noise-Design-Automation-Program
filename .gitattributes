@@ -1,7 +1,3 @@
-/lib/BSIM/log018.l -text
-/lib/EKV/EKV_log018_nch_TT.lib -text
-/lib/Wrappers/log018_wrapper.l -text
-/lib/log018.ini -text
-/lib/metadata/log018_nch_TT/Fitted_parameters_nch_TT.md -text
 
 *.sh text eol=lf
+/lib/BSIM/CMOS18TT.lib -text

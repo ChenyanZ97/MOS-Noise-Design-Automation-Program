@@ -2,23 +2,21 @@
 
 [Source setup](../README.md#from-source) · [C-TIA](example-ctia.md) · [Hearing Loop](example-hearing-loop.md)
 
-The source includes the raw log018 deck and the pre-fitted `nch` / `TT` model used by both design examples. Load either saved case directly; follow these steps only if you want to reproduce the fit. The included model's usable bounds are W = 0.22–101 µm, L = 0.18–21 µm, and VGS = 0.2–0.6 V.
+Both examples use the pre-fitted CMOS18TT `nch` / `TT` model. Follow these steps only if you want to reproduce it. If the library has no process-corner sections, MOS-NDAP lists its models under TT by default.
 
-## 1. Open the converter and parse log018
+## 1. Open the converter and parse CMOS18TT
 
-From an initialized application, open **Edit CMOS process data** → **Add / Edit model library data**. Or run `python -m GUI.BSIM_to_EKV_GUI` from the source folder using the virtual environment's Python.
+In the workbench, open **Edit CMOS process data**, then select **Add / Edit model library data**.
 
-Choose **Browse**, select `lib/BSIM/log018.l`, then choose **Read BSIM lib**. Once discovery completes, choose **Parse BSIM lib** and check that `nch` / `TT` is available.
+Choose **Browse**, select `lib/BSIM/CMOS18TT.lib`, and choose **Read BSIM lib**. When reading finishes, choose **Parse BSIM lib** and check that `nch` / `TT` is available.
 
 <p align="center">
-  <a href="assets/log018-parser.png"><img src="assets/log018-parser.png" width="680" alt="Native BSIM-to-EKV converter showing successful log018 parsing"></a>
+  <a href="assets/cmos18tt-parser.png"><img src="assets/cmos18tt-parser.png" width="680" alt="BSIM-to-EKV converter with CMOS18TT selected"></a>
 </p>
-
-The converter after parsing log018.
 
 ## 2. Review Settings
 
-Expand **Settings**. For this single-combination run, leave the optional controls blank to use the active [converter configuration](../BSIM_to_EKV/config/EKV_BSIM.ini). Check the displayed values if you have changed that file.
+Expand **Settings** and compare the displayed defaults with the reference settings below. Leave matching fields blank.
 
 <table align="center">
   <thead>
@@ -47,32 +45,36 @@ Expand **Settings**. For this single-combination run, leave the optional control
   <a href="assets/quick-start/fitting-settings.png"><img src="assets/quick-start/fitting-settings.png" width="850" alt="Converter Settings showing the shipped fitting and simulator defaults"></a>
 </p>
 
-In Settings, the dimmed values are the active defaults. Leave the fields blank to use them.
-
-Review the parser-derived geometry bounds in **Fitting Preview**.
-
 ## 3. Fit only nch / TT
 
-Under **Transistors for fitting**, check **TT** in the **nch** row and leave all other boxes clear. Choose **Start fitting**. In **Fitting Preview**, check that there is one row and review **Wmin**, **Wmax**, **Lmin**, and **Lmax**. For log018 `nch` / `TT`, the reference auto ranges are W = 0.22–101 µm and L = 0.18–21 µm. Keep the auto values when they match. If bounds are missing or differ, check the selected deck and parser output before proceeding. Choose **Confirm fitting** to start the simulator and optimizer.
+Under **Transistors for fitting**, check **TT** in the **nch** row and leave all other boxes clear. Choose **Start fitting**. In the single **Fitting Preview** row, enter **Wmin** = `2.2e-7`, **Wmax** = `1.01e-4`, **Lmin** = `1.8e-7`, and **Lmax** = `4e-6` (all in metres). Choose **Confirm fitting** to start the simulator and optimizer.
 
 <p align="center">
-  <a href="assets/quick-start/fitting-nch-tt.png"><img src="assets/quick-start/fitting-nch-tt.png" width="850" alt="Log018 transistor combinations with only nch TT checked"></a>
+  <a href="assets/quick-start/fitting-nch-tt.png"><img src="assets/quick-start/fitting-nch-tt.png" width="850" alt="CMOS18TT transistor combinations with only nch TT checked"></a>
 </p>
 
-Only TT in the nch row is checked; the section header reports `chosen=1`.
+<p align="center">
+  <a href="assets/quick-start/fitting-preview.png"><img src="assets/quick-start/fitting-preview.png" width="780" alt="Fitting Preview showing the four user-entered CMOS18TT geometry bounds"></a>
+</p>
 
 ## 4. Inspect and reuse the fit
 
 Expand **Fitting results** and look for a successful `nch` / `TT` row. Right-click it: **View fitting data** opens the parameter report, **View output lib** opens the stored EKV library, and **View fitting graph** opens the comparison plot when available. **View ini file** shows the interface metadata for the combination; use **View failure info** if the fit failed.
 
 <p align="center">
-  <a href="assets/quick-start/fitting-stored-results.png"><img src="assets/quick-start/fitting-stored-results.png" width="850" alt="Stored log018 nch TT result marked SUCCESS"></a>
+  <a href="assets/quick-start/fitting-stored-results.png"><img src="assets/quick-start/fitting-stored-results.png" width="850" alt="Stored CMOS18TT nch TT result marked SUCCESS"></a>
 </p>
 
-Example of a stored result after an optional fit. The included model does not ship a converter results cache or fitting graph.
+The reference fit finished successfully for `nch` / `TT`.
 
-The workbench uses the per-combination library `lib/EKV/EKV_log018_nch_TT.lib` and the metadata in `lib/log018.ini`. Back in **Edit CMOS process data**, browse to the original BSIM file `lib/BSIM/log018.l` to reload the metadata. Select `nch` / `TT` and choose **RUN** for process assessment.
+<p align="center">
+  <a href="assets/cmos18tt-noise-fit.png"><img src="assets/cmos18tt-noise-fit.png" width="850" alt="Reference CMOS18TT BSIM3 and EKV noise fit across six sampled operating points"></a>
+</p>
+
+The reference fit compares simulated BSIM3 noise with the fitted EKV thermal and flicker components. The fit report gives mean weighted RMS voltage errors of 45.4% for flicker and 10.9% for thermal noise over the respective integration bands. The mean weighted gm RMSE was 3.17%; the mean per-geometry RMSE was 26.56 mV for VGS and 13.86% for ciss.
+
+To use the fit in a design, return to **Edit CMOS process data**, select `lib/BSIM/CMOS18TT.lib` and `nch` / `TT`, then choose **RUN**.
 
 ## Model identification
 
-The [`lib/BSIM/log018.l`](../lib/BSIM/log018.l) header identifies a 180 nm CMOS deck using BSIM3 v3.2. See the [MIT CSAIL testchip tool-flow tutorial (optional external reference)](https://groups.csail.mit.edu/cag/cagvlsi/toolflow.html).
+The [`lib/BSIM/CMOS18TT.lib`](../lib/BSIM/CMOS18TT.lib) header identifies a 180 nm CMOS teaching deck by Peter Kinget with contributions by Ali Niknejad. The model cards specify BSIM3 version 3.1. See [Third-party notices](THIRD_PARTY_NOTICES.md).

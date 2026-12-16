@@ -187,7 +187,7 @@ FITTING_WORK_MOS_I_FILE = FITTING_WORK_DIR.joinpath("MOS_OP_I.cir")
 FITTING_WORK_MOS_V_FILE = FITTING_WORK_DIR.joinpath("MOS_OP_V.cir")
 NOISE_LIB_DIR = _resolve_from_project(_ini_str("paths", "noise_lib_dir", "lib/EKV"))
 
-FALLBACK_BSIM_INPUT = _ini_str("paths", "fallback_bsim_input", r"lib\BSIM\cr018gpii_v1d0.l")
+FALLBACK_BSIM_INPUT = "lib/BSIM/CMOS18TT.lib"
 EMBEDDED_TEMPLATE_EKV_LIB_SPEC = "__embedded_ekv_template__"
 DEFAULT_TEMPLATE_EKV_LIB = EMBEDDED_TEMPLATE_EKV_LIB_SPEC
 EMBEDDED_TEMPLATE_EKV_LIB_TEXT = r'''"SLiCAP CMOS library compatible with log108.l"

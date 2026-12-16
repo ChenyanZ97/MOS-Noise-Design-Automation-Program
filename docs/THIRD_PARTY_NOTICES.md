@@ -1,8 +1,12 @@
 # Third-Party Notices
 
-## Log018 model
+## CMOS18TT model
 
-The examples use `log018.l`, a third-party 180 nm CMOS BSIM3 model library.
+The examples use [`CMOS18TT.lib`](../lib/BSIM/CMOS18TT.lib), a third-party
+180 nm CMOS BSIM3 teaching deck by Peter Kinget, with contributions by Ali
+Niknejad as recorded in the original header. The deck is redistributed with
+its original bytes and attribution header intact. The header describes
+educational use; it does not identify a standard software license.
 
 ## Software dependencies
 

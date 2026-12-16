@@ -4337,8 +4337,6 @@ def fit_flicker_noise(noise_data, ekv_params, noise_exprs, DEV,
         },
     }
 
-# LIB='.lib "lib\\BSIM\\cr018gpii_v1d0.l" TT'
-# LIB='.lib "lib\\log018.l" TT'
 def run_complete_fitting(DEV='nch', LIB=None, EKVlib=DEFAULT_TEMPLATE_EKV_LIB,
                          Lmin=FITTING_CFG["gm"]["Lmin"], Lmax=FITTING_CFG["gm"]["Lmax"],
                          Wmin=FITTING_CFG["gm"]["Wmin"], Wmax=FITTING_CFG["gm"]["Wmax"],
@@ -4428,28 +4426,10 @@ def run_complete_fitting(DEV='nch', LIB=None, EKVlib=DEFAULT_TEMPLATE_EKV_LIB,
     }
 
 if __name__ == "__main__":
-    # Example: Complete fitting workflow
-    DEV = 'pch'  # Change to 'pch' for PMOS
-    LIB = '.lib "lib\\BSIM\\cr018gpii_v1d0_1025.l" TT'
-
-    # Option 1: Use the convenience function (recommended)
-    run_complete_fitting(DEV=DEV, LIB=LIB)
-
-    # Option 2: Manual step-by-step (for more control)
-    # Step 1: DC parameter fitting
-    # print("\n" + "="*60)
-    # print("STEP 1: DC PARAMETER FITTING (gmfitting)")
-    # print("="*60)
-    # gmfitting(DEV=DEV, LIB=LIB)
-
-    # Step 2: Noise parameter fitting
-    # print("\n" + "="*60)
-    # print("STEP 2: NOISE PARAMETER FITTING (noisefitting)")
-    # print("="*60)
-    # noisefitting(DEV=DEV, LIB=LIB)
-
-    # Step 3: Generate library using separate script
-    # print("\n" + "="*60)
-    # print("STEP 3: GENERATE SLICAP LIBRARY")
-    # print("="*60)
-    # Use: python BSIM_to_EKV_Generate_lib.py
+    # The raw CMOS18TT deck has no corner sections; the wrapper supplies TT.
+    run_complete_fitting(
+        DEV="nch",
+        LIB='.lib "lib/Wrappers/CMOS18TT_wrapper.l" TT',
+        Lmin=1.8e-7, Lmax=4e-6,
+        Wmin=2.2e-7, Wmax=1.01e-4,
+    )

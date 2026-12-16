@@ -69,10 +69,10 @@ python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib
 
 Examples
 --------
-python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimreading cr018gpii_v1d0.l
-python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimlib_parser cr018gpii_v1d0.l
+python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimreading lib/BSIM/CMOS18TT.lib
+python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimlib_parser lib/BSIM/CMOS18TT.lib
 python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --fittinglog
-python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --devices nch,pch TT,FF
+python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimlib lib/BSIM/CMOS18TT.lib --devices nch TT
 python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib
 """
 
@@ -2429,11 +2429,11 @@ def main():
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""\
 Examples:
-  python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --devices nch,pch TT,FF
+  python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimlib lib/BSIM/CMOS18TT.lib --devices nch TT
   python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib
-  python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimreading cr018gpii_v1d0.l
+  python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimreading lib/BSIM/CMOS18TT.lib
   # BSIM discovery scope is always all sources.
-  python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimlib_parser cr018gpii_v1d0.l
+  python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --bsimlib_parser lib/BSIM/CMOS18TT.lib
   python -m BSIM_to_EKV.BSIM_to_EKV_Generate_lib --fittinglog
 """,
     )

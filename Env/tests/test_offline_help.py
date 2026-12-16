@@ -1,5 +1,6 @@
-"""Check the offline guide, GitHub pages, and the two public cases."""
+"""Check the offline help, source quick start, and shipped example inputs."""
 import configparser
+from html import unescape
 from html.parser import HTMLParser
 import json
 from pathlib import Path
@@ -12,26 +13,42 @@ import zlib
 
 SOURCE = Path(__file__).resolve().parents[2]
 DOCS = SOURCE / 'docs'
-HELP_ASSETS = ('ctia-weighted.png', 'hearing-loop-weighted.png', 'log018-parser.png')
+HELP_ASSETS = (
+    'hearing-loop-verification.png', 'hearing-loop-weighted.png', 'ctia-weighted.png',
+    'cmos18tt-parser.png', 'fitting-preview.png', 'cmos18tt-noise-fit.png',
+)
 GUIDES = ('fitting.md', 'example-ctia.md', 'example-hearing-loop.md')
-QUICK_START_PNGS = {
-    'fitting.md': ('fitting-settings', 'fitting-nch-tt', 'fitting-stored-results'),
-    'example-ctia.md': ('ctia-loaded', 'ctia-application', 'ctia-schematic-configuration',
-                        'ctia-process', 'ctia-fixed-length', 'ctia-lowest-iap', 'ctia-lut-settings',
-                        'ctia-lut-map', 'ctia-verification'),
-    'example-hearing-loop.md': ('hearing-loop-run-summary', 'hearing-loop-design-results'),
+GUIDE_IMAGES = {
+    'fitting.md': (
+        'cmos18tt-parser.png', 'cmos18tt-noise-fit.png',
+        'quick-start/fitting-settings.png', 'quick-start/fitting-nch-tt.png',
+        'quick-start/fitting-preview.png', 'quick-start/fitting-stored-results.png',
+    ),
+    'example-ctia.md': (
+        'ctia-weighted.png', 'quick-start/ctia-loaded.png', 'quick-start/ctia-application.png',
+        'quick-start/ctia-schematic-configuration.png', 'quick-start/ctia-process.png',
+        'quick-start/ctia-fixed-length.png', 'quick-start/ctia-lowest-iap.png',
+        'quick-start/ctia-lut-settings.png', 'quick-start/ctia-lut-map.png',
+        'quick-start/ctia-verification.png',
+    ),
+    'example-hearing-loop.md': (
+        'hearing-loop-weighted.png', 'quick-start/hearing-loop-run-summary.png',
+        'quick-start/hearing-loop-design-results.png', 'quick-start/hearing-loop-verification.png',
+    ),
 }
+RELEASE = 'https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.0'
 README_REFERENCES = {
     'SLiCAP': 'https://github.com/SLiCAP/SLiCAP_python',
     'ngspice': 'https://ngspice.sourceforge.io/',
     'ngspice 45.2': 'https://ngspice.sourceforge.io/',
+    'ZIP archive': f'{RELEASE}/MOS-NDAP-v1.0.0-windows-x64.zip',
+    '`.tar.gz` archive': f'{RELEASE}/MOS-NDAP-v1.0.0-linux-x64.tar.gz',
 }
-MODEL_REFERENCE = 'https://groups.csail.mit.edu/cag/cagvlsi/toolflow.html'
-MODEL_REFERENCE_LABEL = 'MIT CSAIL testchip tool-flow tutorial (optional external reference)'
+DEFAULT_CORNER = 'If the library has no process-corner sections, MOS-NDAP lists its models under TT by default.'
 CASES = (
-    ('ctia', 'CTIA_log018.ini', 'Trimp', 'I1', '447.214', '342.500', '1.000000000'),
-    ('hearing-loop', 'hearing_loop_log018.ini', 'HearingLoop', 'V1',
-     '16.9604', '16.6996', '4.098780306'),
+    ('ctia', 'CTIA_CMOS18TT.ini', 'Trimp', 'I1', '447.214', '306.564', '1.000000000'),
+    ('hearing-loop', 'hearing_loop_CMOS18TT.ini', 'HearingLoop', 'V1',
+     '16.9604', '16.8580', '1.788854382'),
 )
 
 
@@ -94,20 +111,16 @@ class OfflineHelpTests(unittest.TestCase):
 
     def test_html_assets_are_local_and_links_resolve(self):
         self.assertEqual(len(self.page.ids), len(set(self.page.ids)), 'duplicate anchors')
-        citation = ('a', 'href', MODEL_REFERENCE)
-        self.assertEqual(self.page.references.count(citation), 1)
-        self.assertIn(f'<a href="{MODEL_REFERENCE}">{MODEL_REFERENCE_LABEL}</a>', self.text)
-        for tag, attr, ref in self.page.references:
+        for _, _, ref in self.page.references:
             with self.subTest(reference=ref):
-                if (tag, attr, ref) != citation:
-                    self.assert_local_link(self.html, ref)
+                self.assert_local_link(self.html, ref)
         self.assertFalse(self.page.scripts)
         self.assertIn('<h1>MOS-NDAP</h1>', self.text)
         self.assertRegex(self.text, r'<meta name="viewport" content="width=device-width')
         css = (DOCS / 'assets/help.css').read_text(encoding='utf8')
         self.assertNotRegex(css, r'(?i)@import|https?://|url\(')
 
-    def test_markdown_links_resolve_and_readme_ends_in_the_index(self):
+    def test_markdown_links_resolve_and_readme_distinguishes_source_and_release(self):
         readme = SOURCE / 'README.md'
         for path in (readme, *(DOCS / name for name in GUIDES)):
             text = path.read_text(encoding='utf8')
@@ -116,26 +129,24 @@ class OfflineHelpTests(unittest.TestCase):
                     link = f'[{label}]({url})'
                     self.assertEqual(text.count(link), 1)
                     text = text.replace(link, '', 1)
-            if path.name == 'fitting.md':
-                citation = f'[{MODEL_REFERENCE_LABEL}]({MODEL_REFERENCE})'
-                self.assertEqual(text.count(citation), 1)
-                text = text.replace(citation, '', 1)
             refs = re.findall(r'\]\(([^)]+)\)', text)
             refs += re.findall(r'(?:src|href)="([^"]+)"', text)
             for ref in refs:
                 with self.subTest(path=path.name, reference=ref):
                     self.assert_local_link(path, ref)
         text = readme.read_text(encoding='utf8')
-        self.assertTrue(text.startswith('> [!NOTE]\n> This draft README'))
-        self.assertIn("'<path to ngspice_con.exe>'", text)
-        self.assertNotIn('index.html', text)
-        _, index = text.split('## Quick start\n', 1)
-        self.assertTrue(all(line.startswith('|') for line in index.splitlines() if line))
-        self.assertIn('| :---: | :---: |', index)
-        self.assertCountEqual(re.findall(r'\]\(docs/([^)]+)\)', index), GUIDES)
-
-        self.assertIn('[C-TIA](docs/example-ctia.md)', index)
-        self.assertIn('Quick run from saved settings', index)
+        self.assertIn("'<path to ngspice_con.exe>' -Run", text)
+        self.assertIn("'<path to ngspice>' --run", text)
+        self.assertIn('git pull --ff-only', text)
+        _, start = text.split('## Quick start\n', 1)
+        self.assertIn('Released archives contain the examples shipped with that release.', start)
+        self.assertIn('**Open HTML help**', start)
+        self.assertIn('**Load input data**', start)
+        action = 'start MOS-NDAP with MOSNDAP_WORKSPACE set to the absolute path of a new, empty folder'
+        for guide in (start.replace('`', ''), re.sub(r'</?code>', '', self.text)):
+            self.assertIn(action, guide)
+        self.assertCountEqual(re.findall(r'\]\(docs/([^/)]+)\)', start), (*GUIDES, 'THIRD_PARTY_NOTICES.md'))
+        self.assertCountEqual(re.findall(r'\]\(Input_Data/ini/([^/)]+)\)', start), [case[1] for case in CASES])
 
     def test_guide_tables_center_header_and_body(self):
         for guide in GUIDES:
@@ -160,26 +171,24 @@ class OfflineHelpTests(unittest.TestCase):
                 for text in (self.text, md):
                     for value in (filename, 'Lowest IAP', ekv, bsim, length):
                         self.assertIn(value, text)
-                    self.assertNotRegex(
-                        text, r'0\.6\s*\u00b5m|352\.776|trimp_log018\.ini|c_tia_log018\.ini|5 Lowest IAP')
-                    self.assertIn('ngspice / BSIM weighted RMS', text)
+                    self.assertIn('ngspice / BSIM3 weighted RMS', text)
 
     def test_workflow_stages_and_checkpoints(self):
         workflows = (
             ('ctia', 'example-ctia.md',
              ('ctia-load', 'ctia-application', 'ctia-process', 'ctia-algorithmic', 'ctia-lut', 'verify'),
              ('Schematic configurations', 'Save and check', 'Algorithmic automation set-up',
-              'Run summary', 'Use L range from algorithmic automation',
+              'Run summary', 'Use L range from algorithmic automation', 'LUT design space',
               'Select and verify this data point')),
             ('hearing-loop', 'example-hearing-loop.md',
              ('hearing-loop-load', 'hearing-loop-run', 'hearing-loop-verify'),
-             ('Execute design', 'Run summary', 'five-point logarithmic scan',
-              'then verify and plot manually')),
+             ('Execute design', 'Run summary', 'five-point logarithmic scan', '0.8 to 4 µm')),
             ('fitting', 'fitting.md',
              ('fitting-parse', 'fitting-settings', 'fitting-confirm', 'fitting-results'),
-             ('Read BSIM lib', 'Parse BSIM lib', 'Grid number', 'Transistors for fitting',
+             ('Add / Edit model library data', 'Read BSIM lib', 'Parse BSIM lib', 'Grid number',
+              'Transistors for fitting',
               'Start fitting', 'Fitting Preview', 'Confirm fitting', 'View fitting data',
-              'View output lib', 'View fitting graph', 'EKV_log018_nch_TT.lib', 'lib/log018.ini')),
+              'View output lib', 'View fitting graph', 'lib/BSIM/CMOS18TT.lib', DEFAULT_CORNER)),
         )
         for slug, filename, stages, checkpoints in workflows:
             with self.subTest(workflow=slug):
@@ -189,62 +198,62 @@ class OfflineHelpTests(unittest.TestCase):
                 self.assertEqual(re.findall(r'^## (\d+)\. ', md, re.MULTILINE),
                                  [str(n) for n in range(1, len(stages) + 1)])
                 if slug != 'fitting':
-                    checkpoints += ('Lowest IAP [Algorithmic]', 'Verified data',
+                    checkpoints += ('Load input data', 'Lowest IAP [Algorithmic]', 'Verified data',
                                     'SLiCAP weighted spectrum', 'NGspice weighted spectrum',
                                     'Reference run: Lowest IAP')
-                    self.assertIn('href="#fitting">fitting log018 nch / TT', section)
-                    self.assertIn('[fitting log018 nch / TT](fitting.md)', md)
+                    self.assertIn('href="#fitting">fitting</a>', section)
+                    self.assertIn('[fitting](fitting.md)', md)
+                plain_section = unescape(re.sub(r'<[^>]+>', '', section))
                 for checkpoint in checkpoints:
-                    self.assertIn(checkpoint, section)
+                    self.assertIn(checkpoint, plain_section)
                     self.assertIn(checkpoint, md)
                 if slug == 'ctia':
                     html_lut = section.split('<li id="ctia-lut">', 1)[1].split('</li>', 1)[0]
                     md_lut = md.split('## 5. Explore the LUT design space', 1)[1].split('## 6.', 1)[0]
-                    for lut in (re.sub(r'</?code>', '`', html_lut), md_lut):
-                        for checkpoint in ('50 points/decade', '1,047,336',
-                                           'W = `2e-6` to `1e-3` m', 'L = `1e-6` to `1e-5` m',
-                                           'Ids = `1e-6` to `1e-3` A', '0.2–0.6 V',
-                                           '3.60e-4 to 3.90e-4 V'):
+                    for lut in (html_lut, md_lut):
+                        for checkpoint in ('657,152', '0.2–0.6 V', '9 of 11'):
                             self.assertIn(checkpoint, lut)
+                    self.assertIn('360–390 µV', html_lut)
+                    for checkpoint in ('L = `1e-6` to `4e-6` m', '50 points/decade', '103,628',
+                                       '13,902', '2,207', '3.60e-4 to 3.90e-4 V'):
+                        self.assertIn(checkpoint, md_lut)
                 if slug == 'fitting':
-                    for guide in (section, md):
-                        self.assertIn('used by both design examples', guide)
-                        self.assertIn('180 nm CMOS deck using BSIM3 v3.2', guide)
-                        self.assertNotRegex(guide, r'Historical fit|1\.434|0\.4711|redistribution terms')
+                    for guide in (plain_section, md.replace('`', '')):
+                        for checkpoint in ('Wmin = 2.2e-7', 'Wmax = 1.01e-4',
+                                           'Lmin = 1.8e-7', 'Lmax = 4e-6'):
+                            self.assertIn(checkpoint, guide.replace('**', ''))
         self.assertIn(('a', 'href', '#verify'), self.page.references)
+        self.assertIn('<dt>Example process</dt>', self.text)
+        self.assertLess(self.text.index('<section id="hearing-loop">'), self.text.index('<section id="ctia">'))
 
     def test_figures_link_to_full_size_and_markdown_caps_width(self):
         self.assertCountEqual(
             [attrs['src'] for _, attrs in self.page.figure_images],
-            [f'assets/{name}' for name in HELP_ASSETS],
+            [f'assets/{folder}{name}' for folder, name in (
+                ('quick-start/', name) if name in ('hearing-loop-verification.png', 'fitting-preview.png')
+                else ('', name) for name in HELP_ASSETS)],
         )
         for link, attrs in self.page.figure_images:
             self.assertEqual(link, attrs['src'])
             self.assertTrue(attrs['alt'].strip())
-        for page, image in zip(GUIDES, (HELP_ASSETS[2], *HELP_ASSETS[:2]), strict=True):
+        for page in GUIDES:
             text = (DOCS / page).read_text(encoding='utf8')
             matches = re.findall(
                 r'<p align="center">\s*<a href="([^"]+)"><img src="([^"]+)"'
-                r' width="(\d+)" alt="([^"]+)"></a>\s*</p>\n\n([^\n]+)', text)
-            expected = [f'assets/{image}'] + [
-                f'assets/quick-start/{name}.png' for name in QUICK_START_PNGS[page]]
-            self.assertCountEqual([src for _, src, _, _, _ in matches], expected, page)
+                r' width="(\d+)" alt="([^"]+)"></a>\s*</p>', text)
+            expected = [f'assets/{name}' for name in GUIDE_IMAGES[page]]
+            self.assertCountEqual([src for _, src, _, _ in matches], expected, page)
             self.assertEqual(len(Page(text).images), len(matches), page)
-            for link, src, width, alt, caption in matches:
+            for link, src, width, alt in matches:
                 with self.subTest(page=page, image=src):
                     self.assertEqual(link, src)
                     self.assertTrue(alt.strip())
-                    self.assertTrue(caption.strip())
-                    if src == f'assets/{image}':
-                        self.assertIn(int(width), range(650, 701))
-                    else:
-                        self.assertIn(int(width), range(1, 901))
+                    self.assertIn(int(width), range(1, 901))
 
     def test_png_figures_are_complete(self):
         markdown_screenshots = [
             attrs for name in GUIDES
             for attrs in Page((DOCS / name).read_text(encoding='utf8')).images
-            if attrs['src'].startswith('assets/quick-start/')
         ]
         for attrs in self.page.images + markdown_screenshots:
             self.assertTrue(attrs.get('alt', '').strip())
@@ -294,7 +303,10 @@ class OfflineHelpTests(unittest.TestCase):
             with self.subTest(case=filename):
                 config = configparser.ConfigParser()
                 config.read_string((SOURCE / 'Input_Data/ini' / filename).read_text(encoding='utf8'))
-                self.assertEqual(config['process']['bsim_lib'], 'lib/BSIM/log018.l')
+                self.assertEqual(config['process']['bsim_lib'], 'lib/BSIM/CMOS18TT.lib')
+                self.assertEqual(config['process']['lib_type'], 'lib')
+                self.assertEqual(config['process'].getfloat('l_min'), 1.8e-7)
+                self.assertEqual(config['process'].getfloat('l_max'), 4e-6)
                 self.assertEqual(config['process']['mos_model'], 'nch')
                 self.assertEqual(config['process']['corner'], 'TT')
                 app = config['application']
@@ -319,7 +331,7 @@ class OfflineHelpTests(unittest.TestCase):
                     self.assertFalse(design.getboolean('scan_enabled'))
                     self.assertEqual(design.getfloat('l_spec'), 1e-6)
                     lut = config['lut']
-                    for axis, bounds in (('w', (2e-6, 1e-3)), ('l', (1e-6, 1e-5)),
+                    for axis, bounds in (('w', (2e-6, 1e-3)), ('l', (1e-6, 4e-6)),
                                          ('i', (1e-6, 1e-3)), ('vgs', (0.2, 0.6))):
                         self.assertEqual(tuple(lut.getfloat(f'{axis}_{end}') for end in ('min', 'max')),
                                          bounds)
@@ -335,7 +347,7 @@ class OfflineHelpTests(unittest.TestCase):
                     self.assertEqual(design['scan_spacing'], 'log')
                     self.assertEqual(design.getint('scan_points'), 5)
                     self.assertEqual(design.getfloat('scan_start'), 0.8e-6)
-                    self.assertEqual(design.getfloat('scan_stop'), 21e-6)
+                    self.assertEqual(design.getfloat('scan_stop'), 4e-6)
 
 
 if __name__ == '__main__':
