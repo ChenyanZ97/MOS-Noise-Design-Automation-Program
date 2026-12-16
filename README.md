@@ -1,5 +1,5 @@
 > [!NOTE]
-> To run MOS-NDAP without setting up a source checkout, use the [v1.0.0 portable archives](#from-a-portable-release).
+> To run MOS-NDAP without setting up a source checkout, use the [v1.0.1 portable archives](#from-a-portable-release).
 
 ![MOS-NDAP: MOS Noise-Design Automation Program, with a three-terminal gate, drain and source MOS symbol](docs/assets/mos-startup-banner.svg)
 
@@ -40,14 +40,14 @@ To keep your project files outside the checkout, set `MOSNDAP_WORKSPACE` to an a
 
 ### From a portable release
 
-Choose the v1.0.0 archive for your platform and extract it in full before launching:
+Choose the v1.0.1 archive for your platform and extract it in full before launching:
 
-- **Windows x64:** Download the [ZIP archive](https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.0/MOS-NDAP-v1.0.0-windows-x64.zip), choose **Extract All**, then open `MOS-NDAP.exe` in the extracted folder.
-- **Linux x64:** Download the [`.tar.gz` archive](https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.0/MOS-NDAP-v1.0.0-linux-x64.tar.gz), extract it with `tar -xzf MOS-NDAP-v1.0.0-linux-x64.tar.gz`, then run `./MOS-NDAP` from the extracted folder.
+- **Windows x64:** Download the [ZIP archive](https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.1/MOS-NDAP-v1.0.1-windows-x64.zip), choose **Extract All**, then open `MOS-NDAP.exe` in the extracted folder.
+- **Linux x64:** Download the [`.tar.gz` archive](https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.1/MOS-NDAP-v1.0.1-linux-x64.tar.gz), extract it with `tar -xzf MOS-NDAP-v1.0.1-linux-x64.tar.gz`, then run `./MOS-NDAP` from the extracted folder.
 
 The portable archives bundle Python and ngspice; no separate source setup is needed. GitHub's **Source code** downloads are source snapshots, not runnable portable archives.
 
-**Manual updates:** v1.0.0 does not auto-update. Download the next release's archive for your platform, extract it into a new folder, and launch the new copy using your existing external workspace. If you set `MOSNDAP_WORKSPACE`, keep it set to the same absolute path when launching the new copy. Updating the app does not replace the examples in an existing workspace.
+**Manual updates:** v1.0.1 does not auto-update. Download the next release's archive for your platform, extract it into a new folder, and launch the new copy using your existing external workspace. If you set `MOSNDAP_WORKSPACE`, keep it set to the same absolute path when launching the new copy. Updating the app does not replace the examples in an existing workspace.
 
 ## Quick start
 

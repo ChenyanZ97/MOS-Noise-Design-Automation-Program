@@ -36,13 +36,13 @@ GUIDE_IMAGES = {
         'quick-start/hearing-loop-design-results.png', 'quick-start/hearing-loop-verification.png',
     ),
 }
-RELEASE = 'https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.0'
+RELEASE = 'https://github.com/ChenyanZ97/MOS-Noise-Design-Automation-Program/releases/download/v1.0.1'
 README_REFERENCES = {
     'SLiCAP': 'https://github.com/SLiCAP/SLiCAP_python',
     'ngspice': 'https://ngspice.sourceforge.io/',
     'ngspice 45.2': 'https://ngspice.sourceforge.io/',
-    'ZIP archive': f'{RELEASE}/MOS-NDAP-v1.0.0-windows-x64.zip',
-    '`.tar.gz` archive': f'{RELEASE}/MOS-NDAP-v1.0.0-linux-x64.tar.gz',
+    'ZIP archive': f'{RELEASE}/MOS-NDAP-v1.0.1-windows-x64.zip',
+    '`.tar.gz` archive': f'{RELEASE}/MOS-NDAP-v1.0.1-linux-x64.tar.gz',
 }
 DEFAULT_CORNER = 'If the library has no process-corner sections, MOS-NDAP lists its models under TT by default.'
 CASES = (
